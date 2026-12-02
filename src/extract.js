@@ -90,11 +90,14 @@ export async function extract(source) {
     return [{text: input}];
   }
   if (source.kind === 'website') {
-    let html = (await fetchPage(source.url)).replace(/<!--[\s\S]*?-->/g, '')
+    const document = await fetchPage(source.url);
+    const title = clean(document.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i)?.[1] ?? '');
+    const html = document.replace(/<!--[\s\S]*?-->/g, '')
       .replace(/<(script|style|nav|header|footer|noscript|svg|aside)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
-    html = html.match(/<(?:main|article)\b[^>]*>([\s\S]*?)<\/(?:main|article)>/i)?.[1]
+    const content = html.match(/<(main|article)\b[^>]*>([\s\S]*?)<\/\1\s*>/i)?.[2]
       ?? html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? html;
-    return [{text: clean(html.replace(/<\/?(?:p|li|div|section|h[1-6]|br)\b[^>]*>/gi, '\n')).replace(/\n{3,}/g, '\n\n')}];
+    const text = clean(content.replace(/<\/?(?:p|li|div|section|h[1-6]|br)\b[^>]*>/gi, '\n')).replace(/\n{3,}/g, '\n\n');
+    return [{text: text && title && !text.startsWith(title) ? title + '\n\n' + text : text}];
   }
   const folder = await mkdtemp(join(tmpdir(), 'lumen-'));
   try {
