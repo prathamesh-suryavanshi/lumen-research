@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: lumen-research
+    runtime: docker
+    plan: starter
+    disk:
+      name: research
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: SECURE_COOKIE
+        value: "1"
+      - key: OPENAI_API_KEY
+        sync: false

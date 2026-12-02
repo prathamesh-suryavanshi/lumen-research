@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lumen | Research notebook</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <button class="brand" id="home"><span class="logo" aria-hidden="true">✦</span> Lumen</button>
+    <span class="divider"></span>
+    <button class="breadcrumb" id="notebook-menu">My notebooks</button>
+    <span class="badge" id="mode"></span>
+  </header>
+  <main id="library" class="library" hidden>
+    <div class="eyebrow">YOUR WORKSPACE</div>
+    <h1>Research notebooks</h1>
+    <p>Bring your sources together and follow the evidence.</p>
+    <div class="library-actions"><button class="primary" id="new">＋ New notebook</button><button id="sample">Try a sample notebook</button></div>
+    <div class="cards" id="notebooks"></div>
+  </main>
+  <main class="workspace" id="workspace" hidden>
+    <aside class="pane sources">
+      <div class="pane-title"><div><h2>Sources</h2><p id="source-count"></p></div><button class="icon" id="add" aria-label="Add sources" title="Add sources">＋</button></div>
+      <div id="source-list"></div>
+    </aside>
+    <section class="pane chat" aria-label="Research chat">
+      <div class="pane-title"><div><h2 id="title"></h2><p>Research chat</p></div><div class="tools"><button id="rename">Rename</button><button id="delete" class="danger">Delete</button></div></div>
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="welcome" id="welcome">
+          <div class="spark" aria-hidden="true">✧</div>
+          <div class="eyebrow">SOURCE-GROUNDED RESEARCH</div>
+          <h1>What are you<br>curious about?</h1>
+          <p>Ask a question about your sources and follow the citations to see where the answer came from.</p>
+          <div class="suggestions"><button data-question="Summarize the key ideas in my sources.">Summarize key ideas</button><button data-question="What are the most useful insights across my sources?">Find useful insights</button></div>
+        </div>
+        <div id="messages" role="log" aria-label="Conversation"></div>
+      </div>
+      <form class="composer" id="ask"><label class="sr" for="question">Question</label><textarea id="question" rows="1" maxlength="1600" placeholder="Ask about your sources…" required></textarea><button class="primary" id="send">Ask</button></form>
+      <p class="composer-note" id="composer-note">Answers use ready sources in this notebook.</p>
+    </section>
+    <aside class="pane studio">
+      <div class="pane-title"><div><h2>Studio</h2><p>Learn from your sources</p></div><span aria-hidden="true" class="violet">✦</span></div>
+      <button class="studio-card" id="roadmap"><span class="studio-icon">↳</span><strong>Learning roadmap</strong><small>Build a study plan from video sources.</small></button>
+      <button class="studio-card" id="podcast"><span class="studio-icon">◉</span><strong>Audio overview</strong><small>Listen to a two-host overview.</small></button>
+      <button id="stop" hidden>Stop playback</button>
+    </aside>
+  </main>
+  <dialog id="modal"><form id="modal-form"><div class="dialog-title"><h2 id="modal-title"></h2><button type="button" class="icon close" aria-label="Close">×</button></div><div id="fields"></div><p role="alert" id="form-error"></p><button type="submit" class="primary" id="modal-ok">Save</button></form></dialog>
+  <dialog id="viewer"><div class="dialog-title"><div><div class="eyebrow">SOURCE VIEWER</div><h2 id="viewer-title"></h2></div><button type="button" class="icon close" aria-label="Close">×</button></div><div id="viewer-body"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
